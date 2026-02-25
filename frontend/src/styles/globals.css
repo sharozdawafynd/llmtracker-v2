@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --clay-50: #faf6f1;
+  --clay-100: #f0e8dd;
+  --clay-200: #e2d1bb;
+  --clay-300: #d0b494;
+  --clay-400: #c19a73;
+  --clay-500: #b07d4f;
+  --clay-600: #9a6a3e;
+  --clay-700: #7d5533;
+  --clay-800: #66452c;
+  --clay-900: #543a27;
+  --clay-950: #2e1e14;
+}
+
+body {
+  background: var(--clay-50);
+  color: #1a1a1a;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--clay-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--clay-400); }
+
+/* Skeleton animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e8ddd0 25%, #f0e8dd 50%, #e8ddd0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.375rem;
+}
+
+/* Fade in animation for streaming results */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}

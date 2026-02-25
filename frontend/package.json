@@ -1,0 +1,30 @@
+{
+  "name": "llmtracker-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3020",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 3000",
+    "serve": "serve -s dist -l 3000"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.564.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.0",
+    "recharts": "^3.7.0",
+    "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4",
+    "typescript": "^5.6.2",
+    "vite": "^6.0.0"
+  }
+}

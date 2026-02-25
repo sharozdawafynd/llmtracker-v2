@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id                String      @id @default(cuid())
+  name              String?
+  email             String?     @unique
+  emailVerified     DateTime?
+  image             String?
+  onboarded         Boolean     @default(false)
+  createdAt         DateTime    @default(now())
+  activeWorkspaceId String?
+  accounts          Account[]
+  sessions          Session[]
+  workspaces        Workspace[]
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Workspace {
+  id           String        @id @default(cuid())
+  name         String
+  domain       String
+  location     String        @default("US")
+  language     String        @default("en")
+  brandReach   String        @default("national")
+  userId       String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  competitors  Competitor[]
+  integrations Integration[]
+  scanReports  ScanReport[]
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Competitor {
+  id          String    @id @default(cuid())
+  domain      String
+  name        String?
+  workspaceId String
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model ScanReport {
+  id              String       @id @default(cuid())
+  workspaceId     String
+  status          String       @default("pending")
+  visibilityScore Float?
+  presenceRate    Float?
+  shareOfVoice    Float?
+  avgRank         Float?
+  totalMentions   Int?
+  totalQueries    Int?
+  scanDuration    Int?
+  reportJson      String?
+  createdAt       DateTime     @default(now())
+  completedAt     DateTime?
+  aiOverviews     AiOverview[]
+  mentions        Mention[]
+  prompts         Prompt[]
+  workspace       Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Mention {
+  id            String     @id @default(cuid())
+  scanReportId  String
+  llm           String
+  keyword       String
+  query         String
+  domain        String
+  snippet       String?
+  position      String?
+  sentiment     String?
+  usageType     String?
+  rank          Int?
+  funnelStage   String?
+  sourceDomains String?
+  found         Boolean    @default(true)
+  pages         String?
+  createdAt     DateTime   @default(now())
+  scanReport    ScanReport @relation(fields: [scanReportId], references: [id], onDelete: Cascade)
+}
+
+model Prompt {
+  id            String     @id @default(cuid())
+  scanReportId  String
+  keyword       String
+  query         String
+  category      String?
+  funnelStage   String?
+  mentionCount  Int        @default(0)
+  citationCount Int        @default(0)
+  avgPosition   Float?
+  competitors   String?
+  createdAt     DateTime   @default(now())
+  scanReport    ScanReport @relation(fields: [scanReportId], references: [id], onDelete: Cascade)
+}
+
+model Integration {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  type         String
+  accessToken  String?
+  refreshToken String?
+  expiresAt    DateTime?
+  propertyId   String?
+  siteUrl      String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model AiOverview {
+  id             String     @id @default(cuid())
+  scanReportId   String
+  keyword        String
+  hasAiOverview  Boolean    @default(false)
+  citedDomains   String?
+  snippet        String?
+  domainPresence String?
+  createdAt      DateTime   @default(now())
+  scanReport     ScanReport @relation(fields: [scanReportId], references: [id], onDelete: Cascade)
+}
